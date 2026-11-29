@@ -32,7 +32,11 @@ ALLOWED_HOSTS = []
 PROJECT_APPS = [
     'recipes',
     'common',
-    'catalog'
+    'catalog',
+    'accounts',
+    'inventory',
+    'batch_logs',
+    'api'
 ]
 
 INSTALLED_APPS = [
@@ -42,6 +46,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
+    'django_filters',
+    'drf_spectacular',
+    'drf_spectacular_sidecar',
+    'rest_framework_simplejwt',
+    'rest_framework_simplejwt.token_blacklist',
 ] + PROJECT_APPS
 
 MIDDLEWARE = [
@@ -137,3 +147,5 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+AUTH_USER_MODEL = 'accounts.User'
