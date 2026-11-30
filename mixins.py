@@ -6,6 +6,7 @@ from django.urls import reverse
 
 UserModel = get_user_model()
 
+
 class TimestampMixin(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -13,12 +14,14 @@ class TimestampMixin(models.Model):
     class Meta:
         abstract = True
 
+
 class ReadOnlyFormMixin:
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
         for field in self.fields.values():
             field.disabled = True
+
 
 class CommentViewMixin:
     def get_queryset(self):
@@ -30,10 +33,14 @@ class CommentViewMixin:
 
 
 class CheckIsOwnerMixin(UserPassesTestMixin):
+    owner_field = 'user'
+
     def test_func(self):
         obj = self.get_object()
 
         if isinstance(obj, UserModel):
-            return self.request.user.pk == obj.pk
+            return obj.pk == self.request.user.pk
 
-        return self.request.user.pk == obj.user_id
+        owner = getattr(obj, self.owner_field)
+
+        return owner == self.request.user

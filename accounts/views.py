@@ -28,6 +28,7 @@ class ProfileDetailView(LoginRequiredMixin, DetailView):
 
 
 class ProfileUpdateView(LoginRequiredMixin, CheckIsOwnerMixin, UpdateView):
+    owner_field = 'user'
     model = Profile
     form_class = ProfileEditForm
     template_name = 'accounts/profile-edit-page.html'
@@ -37,6 +38,7 @@ class ProfileUpdateView(LoginRequiredMixin, CheckIsOwnerMixin, UpdateView):
 
 
 class ProfileDeleteView(LoginRequiredMixin, CheckIsOwnerMixin, DeleteView):
+    owner_field = 'user'
     model = UserModel
     form_class = ProfileDeleteForm
     success_url = reverse_lazy('accounts:login')

@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import transaction
 from django.db.models import Avg
 from django.http import request
@@ -6,6 +7,7 @@ from django.urls import reverse_lazy, reverse
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
 
 from common.forms import CommentForm
+from mixins import CheckIsOwnerMixin
 
 from recipes.forms import RecipeForm, RecipeIngredientFormSet, RecipeDeleteForm
 from recipes.models import Recipe
@@ -66,7 +68,7 @@ class RecipeDetailView(DetailView):
         context = self.get_context_data(comment_form=form)
         return self.render_to_response(context)
 
-class RecipeCreateView(CreateView):
+class RecipeCreateView(LoginRequiredMixin, CreateView):
     model = Recipe
     form_class = RecipeForm
     template_name = 'recipes/recipe-create.html'
@@ -92,7 +94,9 @@ class RecipeCreateView(CreateView):
             return self.render_to_response(context)
 
         with transaction.atomic():
-            self.object = form.save()
+            self.object = form.save(commit=False)
+            self.object.recipe_author = self.request.user
+            self.object.save()
             formset.instance = self.object
             formset.save()
 
@@ -101,7 +105,8 @@ class RecipeCreateView(CreateView):
     def get_success_url(self):
         return reverse('recipes:recipe-details', kwargs={'pk': self.object.pk})
 
-class RecipeEditView(UpdateView):
+class RecipeEditView(LoginRequiredMixin, CheckIsOwnerMixin, UpdateView):
+    owner_field = 'recipe_author'
     model = Recipe
     form_class = RecipeForm
     template_name = 'recipes/recipe-edit.html'
@@ -137,7 +142,8 @@ class RecipeEditView(UpdateView):
     def get_success_url(self):
         return reverse('recipes:recipe-details', kwargs={'pk': self.object.pk})
 
-class RecipeDeleteView(DeleteView):
+class RecipeDeleteView(LoginRequiredMixin, CheckIsOwnerMixin,DeleteView):
+    owner_field = 'recipe_author'
     model = Recipe
     form_class = RecipeDeleteForm
     success_url = reverse_lazy('recipes:recipe-list')

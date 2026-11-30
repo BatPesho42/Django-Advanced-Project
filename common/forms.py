@@ -10,6 +10,6 @@ class SearchBarForm(forms.Form):
 class CommentForm(forms.ModelForm):
     class Meta:
         model = RecipeComment
-        exclude = ['recipe', 'created_at', 'updated_at']
+        exclude = ['recipe', 'created_at', 'updated_at', 'author']
         widgets = {'comment': forms.Textarea(attrs={'placeholder': 'What do you think about this recipe?'})}
 

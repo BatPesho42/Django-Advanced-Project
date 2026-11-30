@@ -1,4 +1,5 @@
 from django import forms
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.views.generic import TemplateView, UpdateView, DeleteView, ListView
@@ -6,7 +7,7 @@ from django.views.generic import TemplateView, UpdateView, DeleteView, ListView
 from catalog.models import Ingredient
 from common.forms import SearchBarForm, CommentForm
 from common.models import RecipeComment
-from mixins import CommentViewMixin
+from mixins import CommentViewMixin, CheckIsOwnerMixin
 from recipes.models import Recipe
 
 
@@ -56,7 +57,8 @@ class ProfileView(TemplateView):
 
         return context
 
-class CommentEditView(CommentViewMixin, UpdateView):
+class CommentEditView(LoginRequiredMixin, CheckIsOwnerMixin, CommentViewMixin, UpdateView):
+    owner_field = 'author'
     model = RecipeComment
     template_name = 'common/comment-edit.html'
     form_class = CommentForm
@@ -64,8 +66,12 @@ class CommentEditView(CommentViewMixin, UpdateView):
     pk_url_kwarg = 'comment_pk'
 
 
-class CommentDeleteView(CommentViewMixin, DeleteView):
+class CommentDeleteView(LoginRequiredMixin, CheckIsOwnerMixin, CommentViewMixin, DeleteView):
     model = RecipeComment
     template_name = 'common/comment-delete.html'
     context_object_name = 'comment'
     pk_url_kwarg = 'comment_pk'
+
+    def test_func(self):
+        comment = self.get_object()
+        return super().test_func() or comment.recipe.recipe_author == self.request.user

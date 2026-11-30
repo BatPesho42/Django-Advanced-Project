@@ -1,9 +1,11 @@
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.db import models
 
 from mixins import TimestampMixin
 from validators import validate_positive
 
+UserModel = get_user_model()
 
 # Create your models here.
 class Recipe(TimestampMixin):
@@ -36,6 +38,7 @@ class Recipe(TimestampMixin):
     aging_days = models.PositiveIntegerField(blank=True, null=True)
     target_abv = models.DecimalField(max_digits=3, decimal_places=1, validators=[validate_positive])
     ingredients = models.ManyToManyField('catalog.Ingredient', through='RecipeIngredient', related_name='recipes')
+    recipe_author = models.ForeignKey(UserModel, on_delete=models.CASCADE, related_name='recipes')
 
 
     def __str__(self):
