@@ -1,7 +1,6 @@
 from django import forms
 
 from common.models import RecipeComment
-from mixins import DeleteFormMixin
 
 
 class SearchBarForm(forms.Form):

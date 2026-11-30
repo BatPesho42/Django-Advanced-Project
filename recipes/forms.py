@@ -1,7 +1,7 @@
 from django.forms import ModelForm, inlineformset_factory
 from django import forms
 
-from mixins import DeleteFormMixin
+from mixins import ReadOnlyFormMixin
 from recipes.models import RecipeIngredient, Recipe
 
 
@@ -44,3 +44,7 @@ class RecipeForm(ModelForm):
                    'target_abv': forms.NumberInput(attrs={'placeholder': 'e.g. 5.5%'}),
                    }
 
+class RecipeDeleteForm(ReadOnlyFormMixin, forms.ModelForm):
+    class Meta:
+        model = Recipe
+        exclude = ['created_at', 'updated_at', 'ingredients']

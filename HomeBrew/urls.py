@@ -24,6 +24,7 @@ urlpatterns = [
     path('', include('common.urls')),
     path('catalog/', include('catalog.urls')),
     path('recipes/', include('recipes.urls')),
+    path('accounts/', include('accounts.urls')),
 ]
 
 if settings.DEBUG:

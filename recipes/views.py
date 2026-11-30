@@ -7,7 +7,7 @@ from django.views.generic import ListView, CreateView, UpdateView, DeleteView, D
 
 from common.forms import CommentForm
 
-from recipes.forms import RecipeForm, RecipeIngredientFormSet
+from recipes.forms import RecipeForm, RecipeIngredientFormSet, RecipeDeleteForm
 from recipes.models import Recipe
 
 
@@ -139,6 +139,12 @@ class RecipeEditView(UpdateView):
 
 class RecipeDeleteView(DeleteView):
     model = Recipe
+    form_class = RecipeDeleteForm
     success_url = reverse_lazy('recipes:recipe-list')
     template_name = 'recipes/recipe-delete.html'
     context_object_name = 'recipe'
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['instance'] = self.object
+        return kwargs

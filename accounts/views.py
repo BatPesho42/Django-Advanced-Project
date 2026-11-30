@@ -1,3 +1,48 @@
+from django.contrib.auth import get_user_model
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.views import LoginView, LogoutView
+from django.http import HttpRequest, HttpResponse, HttpResponseForbidden
 from django.shortcuts import render
+from django.urls import reverse_lazy, reverse
+from django.views.generic import CreateView, UpdateView, DetailView, DeleteView
+
+from accounts.forms import AppUserCreateForm, ProfileEditForm, ProfileDeleteForm
+from accounts.models import Profile
+from mixins import CheckIsOwnerMixin
 
 # Create your views here.
+UserModel = get_user_model()
+
+class RegisterAppUserView(CreateView):
+    model = UserModel
+    form_class = AppUserCreateForm
+    template_name = 'accounts/register-page.html'
+    success_url = reverse_lazy('accounts:login')
+
+class LoginAppUserView(LoginView):
+    template_name = 'accounts/login-page.html'
+
+class ProfileDetailView(LoginRequiredMixin, DetailView):
+    model = Profile
+    template_name = 'accounts/profile-details-page.html'
+
+
+class ProfileUpdateView(LoginRequiredMixin, CheckIsOwnerMixin, UpdateView):
+    model = Profile
+    form_class = ProfileEditForm
+    template_name = 'accounts/profile-edit-page.html'
+
+    def get_success_url(self):
+        return reverse('accounts:details', kwargs={'pk': self.object.pk})
+
+
+class ProfileDeleteView(LoginRequiredMixin, CheckIsOwnerMixin, DeleteView):
+    model = UserModel
+    form_class = ProfileDeleteForm
+    success_url = reverse_lazy('accounts:login')
+    template_name = 'accounts/profile-delete-page.html'
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['instance'] = self.object
+        return kwargs
