@@ -1,4 +1,5 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.views import redirect_to_login
 from django.db import transaction
 from django.db.models import Avg
 from django.http import request
@@ -59,9 +60,13 @@ class RecipeDetailView(DetailView):
         self.object = self.get_object()
         form = CommentForm(request.POST, request.FILES)
 
+        if not request.user.is_authenticated:
+            return redirect_to_login(self.request.get_full_path(), login_url=reverse('accounts:login'))
+
         if form.is_valid():
             comment = form.save(commit=False)
             comment.recipe = self.object
+            comment.author = request.user
             comment.save()
             return redirect('recipes:recipe-details', pk=self.object.pk)
 
