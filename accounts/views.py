@@ -4,10 +4,11 @@ from django.contrib.auth.views import LoginView, LogoutView
 from django.http import HttpRequest, HttpResponse, HttpResponseForbidden
 from django.shortcuts import render
 from django.urls import reverse_lazy, reverse
-from django.views.generic import CreateView, UpdateView, DetailView, DeleteView
+from django.views.generic import CreateView, UpdateView, DetailView, DeleteView, ListView
 
 from accounts.forms import AppUserCreateForm, ProfileEditForm, ProfileDeleteForm
 from accounts.models import Profile
+from catalog.models import Ingredient
 from mixins import CheckIsOwnerMixin
 
 # Create your views here.
@@ -48,3 +49,11 @@ class ProfileDeleteView(LoginRequiredMixin, CheckIsOwnerMixin, DeleteView):
         kwargs = super().get_form_kwargs()
         kwargs['instance'] = self.object
         return kwargs
+
+class IngredientSubmissionsView(LoginRequiredMixin, ListView):
+    model = Ingredient
+    template_name = 'accounts/profile-ingredient-submissions.html'
+    ordering = ['-created_at']
+
+    def get_queryset(self):
+        return Ingredient.objects.filter(submitted_by=self.request.user)

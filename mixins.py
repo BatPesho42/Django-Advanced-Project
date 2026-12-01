@@ -44,3 +44,7 @@ class CheckIsOwnerMixin(UserPassesTestMixin):
         owner = getattr(obj, self.owner_field)
 
         return owner == self.request.user
+
+class CheckIsModeratorMixin(CheckIsOwnerMixin):
+    def test_func(self):
+        return self.request.user.is_staff or self.request.user.is_superuser or super().test_func()

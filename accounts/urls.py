@@ -1,6 +1,7 @@
 from django.contrib.auth.views import LogoutView
 from django.urls import path, include
 from accounts import views
+from accounts.views import IngredientSubmissionsView
 
 app_name = 'accounts'
 
@@ -12,5 +13,6 @@ urlpatterns = [
         path('', views.ProfileDetailView.as_view(), name='details'),
         path('edit/', views.ProfileUpdateView.as_view(), name='edit'),
         path('delete/', views.ProfileDeleteView.as_view(), name='delete'),
+        path('submissions/', IngredientSubmissionsView.as_view(), name='ingredient-submissions'),
     ])),
 ]
