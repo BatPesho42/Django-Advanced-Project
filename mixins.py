@@ -1,8 +1,12 @@
+from operator import attrgetter
+
 from django.contrib.auth import get_user_model
 from django.contrib.auth.mixins import UserPassesTestMixin
 from django.db import models
 from django import forms
 from django.urls import reverse
+
+from catalog.models import Ingredient
 
 UserModel = get_user_model()
 
@@ -41,10 +45,16 @@ class CheckIsOwnerMixin(UserPassesTestMixin):
         if isinstance(obj, UserModel):
             return obj.pk == self.request.user.pk
 
-        owner = getattr(obj, self.owner_field)
+        owner = attrgetter(self.owner_field)(obj)
 
         return owner == self.request.user
 
 class CheckIsModeratorMixin(CheckIsOwnerMixin):
     def test_func(self):
         return self.request.user.is_staff or self.request.user.is_superuser or super().test_func()
+
+
+class ApprovedIngredientsMixin:
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['ingredient'].queryset = Ingredient.objects.filter(status=Ingredient.StatusChoices.APPROVED)

@@ -1,12 +1,12 @@
 from django.forms import ModelForm, inlineformset_factory
 from django import forms
 
-from mixins import ReadOnlyFormMixin
+from mixins import ReadOnlyFormMixin, ApprovedIngredientsMixin
 from recipes.models import RecipeIngredient, Recipe
 
 
 
-class RecipeIngredientForm(ModelForm):
+class RecipeIngredientForm(ApprovedIngredientsMixin, ModelForm):
     class Meta:
         model = RecipeIngredient
         exclude = ['recipe']
