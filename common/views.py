@@ -44,18 +44,18 @@ class SearchResultView(ListView):
         context['form'] = form
         return context
 
-class ProfileView(TemplateView):
-    template_name = "common/profile.html"
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-
-        context.update({'recipes_count': Recipe.objects.count(),
-                        'ingredients_count': Ingredient.objects.count(),
-                        'comments_count': RecipeComment.objects.count()
-                        })
-
-        return context
+# class ProfileView(TemplateView):
+#     template_name = "common/profile.html"
+#
+#     def get_context_data(self, **kwargs):
+#         context = super().get_context_data(**kwargs)
+#
+#         context.update({'recipes_count': Recipe.objects.count(),
+#                         'ingredients_count': Ingredient.objects.count(),
+#                         'comments_count': RecipeComment.objects.count()
+#                         })
+#
+#         return context
 
 class CommentEditView(LoginRequiredMixin, CheckIsOwnerMixin, CommentViewMixin, UpdateView):
     owner_field = 'author'
@@ -67,6 +67,7 @@ class CommentEditView(LoginRequiredMixin, CheckIsOwnerMixin, CommentViewMixin, U
 
 
 class CommentDeleteView(LoginRequiredMixin, CheckIsOwnerMixin, CommentViewMixin, DeleteView):
+    owner_field = 'author'
     model = RecipeComment
     template_name = 'common/comment-delete.html'
     context_object_name = 'comment'

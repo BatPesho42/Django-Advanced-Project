@@ -14,18 +14,41 @@ from mixins import CheckIsOwnerMixin
 # Create your views here.
 UserModel = get_user_model()
 
+
 class RegisterAppUserView(CreateView):
     model = UserModel
     form_class = AppUserCreateForm
     template_name = 'accounts/register-page.html'
     success_url = reverse_lazy('accounts:login')
 
+
 class LoginAppUserView(LoginView):
     template_name = 'accounts/login-page.html'
 
-class ProfileDetailView(LoginRequiredMixin, DetailView):
+
+class ProfileDetailView(DetailView):
     model = Profile
     template_name = 'accounts/profile-details-page.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context.update({'recipes_count': self.object.user.recipes.count(),
+                        'ingredients_count': self.object.user.ingredients.filter(status=Ingredient.StatusChoices.APPROVED).count(),
+                        'comments_count': self.object.user.comments.count(),
+                        })
+
+        if self.object.display_recipes:
+            context.update({'own_recipes': self.object.user.recipes.all().order_by('-created_at'),})
+
+        if self.object.display_ingredients:
+            context.update({'own_ingredients': self.object.user.ingredients.filter(status=Ingredient.StatusChoices.APPROVED).order_by('-created_at'),})
+
+        if self.object.display_comments:
+            context.update({'own_comments': self.object.user.comments.all().order_by('-created_at'),})
+
+        return context
+
 
 
 class ProfileUpdateView(LoginRequiredMixin, CheckIsOwnerMixin, UpdateView):
@@ -49,6 +72,7 @@ class ProfileDeleteView(LoginRequiredMixin, CheckIsOwnerMixin, DeleteView):
         kwargs = super().get_form_kwargs()
         kwargs['instance'] = self.object
         return kwargs
+
 
 class IngredientSubmissionsView(LoginRequiredMixin, ListView):
     model = Ingredient
