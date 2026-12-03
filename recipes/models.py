@@ -65,6 +65,7 @@ class RecipeIngredient(models.Model):
         KILOGRAMS = "kg", "kg"
         LITERS = "l", "l"
         MILLILITERS = "ml", "ml"
+        PIECES = "pcs", "pcs"
 
 
     recipe = models.ForeignKey("Recipe", on_delete=models.CASCADE)
