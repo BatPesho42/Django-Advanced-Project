@@ -10,7 +10,7 @@ urlpatterns = [
     path('', BatchListView.as_view(), name='batch-list'),
     path('create/', BatchCreateView.as_view(), name='batch-create'),
     path('create/recipe/<int:recipe_pk>/', BatchCreateView.as_view(), name='batch-create-from-recipe'),
-    path('<int:pk>/', include([
+    path('<int:batch_pk>/', include([
         path('', BatchDetailView.as_view(), name='batch-details'),
         path('edit/', BatchEditView.as_view(), name='batch-edit'),
         path('delete/', BatchDeleteView.as_view(), name='batch-delete'),

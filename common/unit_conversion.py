@@ -9,6 +9,12 @@ unit_conversions = {
     'pcs': ('count', Decimal('1')),
 }
 
+base_units = {
+    'mass': 'g',
+    'volume': 'ml',
+    'count': 'pcs',
+}
+
 def convert_unit(value: Decimal, from_unit: str, to_unit: str) -> Decimal:
     if from_unit not in unit_conversions or to_unit not in unit_conversions:
         raise ValueError("Invalid unit")

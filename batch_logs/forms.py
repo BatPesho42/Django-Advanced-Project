@@ -1,8 +1,8 @@
 from django.forms import ModelForm, inlineformset_factory
 from django import forms
 
-from batch_logs.models import Batch, BatchIngredient
-from mixins import ApprovedIngredientsMixin
+from batch_logs.models import Batch, BatchIngredient, LogEntry, FinalNotes
+from mixins import ApprovedIngredientsMixin, ReadOnlyFormMixin
 
 
 class BatchForm(ModelForm):
@@ -40,5 +40,25 @@ BatchIngredientFormSet = inlineformset_factory(Batch, BatchIngredient, form=Batc
 
 class LogEntryForm(ModelForm):
     class Meta:
+        model = LogEntry
+        exclude = ['batch', 'created_at', 'updated_at']
+
+class BatchDeleteForm(ReadOnlyFormMixin, ModelForm):
+    class Meta:
         model = Batch
+        exclude = ['created_at', 'updated_at', 'owner', 'recipe', 'recipe_snapshot']
+
+class LogEntryDeleteForm(ReadOnlyFormMixin, ModelForm):
+    class Meta:
+        model = LogEntry
+        exclude = ['batch', 'created_at', 'updated_at']
+
+class FinalNotesForm(ModelForm):
+    class Meta:
+        model = FinalNotes
+        exclude = ['batch']
+
+class FinalNotesDeleteForm(ReadOnlyFormMixin, ModelForm):
+    class Meta:
+        model = FinalNotes
         exclude = ['batch']
