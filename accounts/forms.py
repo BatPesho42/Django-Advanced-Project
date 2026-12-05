@@ -22,7 +22,7 @@ class AppUserChangeForm(UserChangeForm):
 class ProfileEditForm(forms.ModelForm):
     class Meta:
         model = Profile
-        exclude = ['user']
+        exclude = ['user', 'favorite_recipes']
         labels = {'first_name': 'First Name',
                   'last_name': 'Last Name',
                   'date_of_birth': 'Date of Birth',

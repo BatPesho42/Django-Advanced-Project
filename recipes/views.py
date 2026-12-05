@@ -1,10 +1,12 @@
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import redirect_to_login
 from django.db import transaction
 from django.db.models import Avg
-from django.http import request
-from django.shortcuts import render, redirect
+from django.http import request, HttpRequest, HttpResponseRedirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse_lazy, reverse
+from django.views.decorators.http import require_POST
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
 
 from common.forms import CommentForm
@@ -54,6 +56,12 @@ class RecipeDetailView(DetailView):
         context = super().get_context_data(**kwargs)
         if 'comment_form' not in context:
             context['comment_form'] = CommentForm()
+
+        if self.request.user.is_authenticated:
+            context['is_favorite'] = self.object.favorited_by.filter(pk=self.request.user.profile.pk).exists()
+        else:
+            context['is_favorite'] = False
+
         return context
 
     def post(self, request, *args, **kwargs):
@@ -72,6 +80,19 @@ class RecipeDetailView(DetailView):
 
         context = self.get_context_data(comment_form=form)
         return self.render_to_response(context)
+
+@login_required
+@require_POST
+def toggle_favorite_view(request: HttpRequest, pk: int) -> HttpResponseRedirect:
+    recipe = get_object_or_404(Recipe, pk=pk)
+    favorites = request.user.profile.favorite_recipes.all()
+
+    if favorites.filter(pk=recipe.pk).exists():
+        favorites.remove(recipe)
+    else:
+        favorites.add(recipe)
+
+    return redirect('recipes:recipe-details', pk=recipe.pk)
 
 class RecipeCreateView(LoginRequiredMixin, CreateView):
     model = Recipe

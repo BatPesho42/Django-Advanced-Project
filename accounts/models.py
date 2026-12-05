@@ -29,3 +29,4 @@ class Profile(models.Model):
     display_recipes = models.BooleanField(default=True)
     display_ingredients = models.BooleanField(default=True)
     display_comments = models.BooleanField(default=True)
+    favorite_recipes = models.ManyToManyField('recipes.Recipe', related_name='favorited_by', blank=True)

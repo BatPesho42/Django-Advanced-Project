@@ -40,12 +40,14 @@ class ProfileDetailView(DetailView):
 
         if self.object.display_recipes:
             context.update({'own_recipes': self.object.user.recipes.all().order_by('-created_at'),})
+            context.update({'favorite_recipes': self.object.favorite_recipes.all().order_by('-created_at'), })
 
         if self.object.display_ingredients:
             context.update({'own_ingredients': self.object.user.ingredients.filter(status=Ingredient.StatusChoices.APPROVED).order_by('-created_at'),})
 
         if self.object.display_comments:
             context.update({'own_comments': self.object.user.comments.all().order_by('-created_at'),})
+
 
         return context
 
