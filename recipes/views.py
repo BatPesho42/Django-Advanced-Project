@@ -10,7 +10,7 @@ from django.views.decorators.http import require_POST
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
 
 from common.forms import CommentForm
-from mixins import CheckIsOwnerMixin
+from mixins import CheckIsOwnerMixin, CheckIsModeratorMixin
 
 from recipes.forms import RecipeForm, RecipeIngredientFormSet, RecipeDeleteForm
 from recipes.models import Recipe
@@ -22,7 +22,7 @@ class RecipeListView(ListView):
     template_name = 'recipes/recipe-list.html'
     context_object_name = 'recipes'
     ordering = [ 'category' ,'-created_at']
-    paginate_by = 5
+    paginate_by = 6
 
     def get_queryset(self):
         qs = super().get_queryset().annotate(average_rating=Avg('comments__rating'))
@@ -85,7 +85,7 @@ class RecipeDetailView(DetailView):
 @require_POST
 def toggle_favorite_view(request: HttpRequest, pk: int) -> HttpResponseRedirect:
     recipe = get_object_or_404(Recipe, pk=pk)
-    favorites = request.user.profile.favorite_recipes.all()
+    favorites = request.user.profile.favorite_recipes
 
     if favorites.filter(pk=recipe.pk).exists():
         favorites.remove(recipe)
@@ -131,7 +131,8 @@ class RecipeCreateView(LoginRequiredMixin, CreateView):
     def get_success_url(self):
         return reverse('recipes:recipe-details', kwargs={'pk': self.object.pk})
 
-class RecipeEditView(LoginRequiredMixin, CheckIsOwnerMixin, UpdateView):
+class RecipeEditView(LoginRequiredMixin, CheckIsModeratorMixin, UpdateView):
+    permission_required = 'recipes.change_recipe'
     owner_field = 'recipe_author'
     model = Recipe
     form_class = RecipeForm
@@ -168,7 +169,8 @@ class RecipeEditView(LoginRequiredMixin, CheckIsOwnerMixin, UpdateView):
     def get_success_url(self):
         return reverse('recipes:recipe-details', kwargs={'pk': self.object.pk})
 
-class RecipeDeleteView(LoginRequiredMixin, CheckIsOwnerMixin,DeleteView):
+class RecipeDeleteView(LoginRequiredMixin, CheckIsModeratorMixin,DeleteView):
+    permission_required = 'recipes.delete_recipe'
     owner_field = 'recipe_author'
     model = Recipe
     form_class = RecipeDeleteForm

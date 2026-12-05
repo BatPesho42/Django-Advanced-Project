@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ batch.batch_name }} | HomeBrew{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            {% if user == batch.owner %}<a href="{% url 'batch_logs:batch-list' %}" class="back-link">&larr; My batches</a>{% endif %}
+            <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mt-3 mb-4">
+                <div>
+                    <span class="recipe-tag">{{ batch.status }}</span>
+                    <h1 class="display-6 fw-bold mt-3 mb-1">{{ batch.batch_name }}</h1>
+                    <p class="text-secondary mb-0">
+                        By {{ batch.owner.username }}
+                        {% if batch.recipe %}&middot; from <a href="{% url 'recipes:recipe-details' batch.recipe.pk %}">{{ batch.recipe.title }}</a>{% endif %}
+                    </p>
+                </div>
+                {% if user == batch.owner %}
+                    <div class="d-flex gap-2 align-items-start">
+                        <a href="{% url 'batch_logs:batch-edit' batch.pk %}" class="btn btn-outline-dark">Edit</a>
+                        <a href="{% url 'batch_logs:batch-delete' batch.pk %}" class="btn btn-outline-danger">Delete</a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="hb-panel mb-4">
+                <div class="hb-panel-header">Overview</div>
+                <div class="hb-panel-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3">Started</dt><dd class="col-sm-9">{{ batch.started_on|date:"d M Y"|default:"—" }}</dd>
+                        <dt class="col-sm-3">Finished</dt><dd class="col-sm-9">{{ batch.finished_on|date:"d M Y"|default:"—" }}</dd>
+                        <dt class="col-sm-3">Notes</dt><dd class="col-sm-9 mb-0">{{ batch.notes|default:"—"|linebreaksbr }}</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="hb-panel mb-4">
+                <div class="hb-panel-header">Ingredients</div>
+                <ul class="list-group list-group-flush">
+                    {% for item in batch.ingredients.all %}
+                        <li class="list-group-item d-flex justify-content-between">
+                            <a href="{% url 'catalog:ingredient-details' item.ingredient.pk %}">{{ item.ingredient.name }}</a>
+                            <span>{{ item.quantity|floatformat:"-2" }} {{ item.unit }}</span>
+                        </li>
+                    {% empty %}
+                        <li class="list-group-item text-secondary">No ingredients recorded.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="hb-panel mb-4">
+                <div class="hb-panel-header">Log entries</div>
+                <div class="list-group list-group-flush">
+                    {% for log in batch.logs.all %}
+                        <a class="list-group-item list-group-item-action" href="{% url 'batch_logs:log-entry-details' batch.pk log.pk %}">
+                            <strong>Day {{ log.day }}</strong> {{ log.title|default:"" }}
+                        </a>
+                    {% empty %}
+                        <div class="list-group-item text-secondary">No entries yet.</div>
+                    {% endfor %}
+                </div>
+                {% if user == batch.owner %}
+                    <div class="p-3"><a href="{% url 'batch_logs:log-entry-create' batch.pk %}" class="btn btn-sm btn-brew-green">+ Add entry</a></div>
+                {% endif %}
+            </div>
+
+            {% if batch.final_notes %}
+                <a href="{% url 'batch_logs:final-notes-details' batch.pk batch.final_notes.pk %}" class="btn btn-outline-dark">View final notes</a>
+            {% elif user == batch.owner %}
+                <a href="{% url 'batch_logs:final-notes-create' batch.pk %}" class="btn btn-brew-green">Add final notes</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

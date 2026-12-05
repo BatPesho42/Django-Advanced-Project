@@ -12,9 +12,9 @@
         <h1 class="display-5 fw-bold">Ingredients</h1>
         <p class="text-secondary mb-0">Everything that goes into a good brew.</p>
     </div>
-    <a href="{% url 'catalog:ingredient-create' %}" class="btn btn-brew-green px-4">
+    {% if user.is_authenticated %}<a href="{% url 'catalog:ingredient-create' %}" class="btn btn-brew-green px-4">
         + New ingredient
-    </a>
+    </a>{% endif %}
 </div>
 
 <!-- Category filter buttons -->
@@ -99,9 +99,9 @@
             <p class="text-secondary">
                 There are no ingredients in this category yet.
             </p>
-            <a href="{% url 'catalog:ingredient-create' %}" class="btn btn-brew-green">
+            {% if user.is_authenticated %}<a href="{% url 'catalog:ingredient-create' %}" class="btn btn-brew-green">
                 Add an ingredient
-            </a>
+            </a>{% endif %}
         </div>
     {% endfor %}
 </div>

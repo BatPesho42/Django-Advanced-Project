@@ -5,7 +5,7 @@
                 <span class="brand">HomeBrew.</span>
                 <p class="small mb-0 mt-2">
                     HomeBrew is a web project made by Petar Stoyanov and is to serve as an
-                    exam submission for the Python Web Basics course at SoftUni.
+                    exam submission for the Django Advanced course at SoftUni.
                 </p>
             </div>
 
@@ -13,7 +13,7 @@
                 <a href="{% url 'common:home' %}" class="me-3">Home</a>
                 <a href="{% url 'recipes:recipe-list' %}" class="me-3">Recipes</a>
                 <a href="{% url 'catalog:ingredient-list' %}" class="me-3">Ingredients</a>
-                <a href="{% url 'common:profile' %}">Stats</a>
+                <a href="{% url 'swagger-ui' %}">API docs</a>
                 <p class="small mt-3 mb-0">&copy; {% now "Y" %} HomeBrew</p>
             </div>
         </div>

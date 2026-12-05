@@ -43,3 +43,8 @@ class Ingredient(TimestampMixin):
 
         if self.categories == []:
             raise ValidationError("At least one category must be selected")
+
+    class Meta:
+        permissions = [
+            ("approve_ingredient", "Can approve ingredients"),
+        ]

@@ -38,9 +38,13 @@ class ProfileDetailView(DetailView):
                         'comments_count': self.object.user.comments.count(),
                         })
 
+        is_owner = self.request.user.is_authenticated and self.request.user == self.object.user
+
+        if is_owner or self.object.display_recipes:
+            context.update({'favorite_recipes': self.object.favorite_recipes.all().order_by('-created_at'), })
+
         if self.object.display_recipes:
             context.update({'own_recipes': self.object.user.recipes.all().order_by('-created_at'),})
-            context.update({'favorite_recipes': self.object.favorite_recipes.all().order_by('-created_at'), })
 
         if self.object.display_ingredients:
             context.update({'own_ingredients': self.object.user.ingredients.filter(status=Ingredient.StatusChoices.APPROVED).order_by('-created_at'),})

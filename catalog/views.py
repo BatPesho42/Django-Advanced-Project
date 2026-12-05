@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import permission_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import ProtectedError, Q
 from django.shortcuts import render, redirect
@@ -24,6 +25,7 @@ class IngredientCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 class IngredientEditView(LoginRequiredMixin, CheckIsOwnerMixin, UpdateView):
+    permission_required = 'catalog.change_ingredient'
     owner_field = 'submitted_by'
     model = Ingredient
     success_url = reverse_lazy('catalog:ingredient-list')
@@ -32,10 +34,11 @@ class IngredientEditView(LoginRequiredMixin, CheckIsOwnerMixin, UpdateView):
     context_object_name = 'ingredient'
 
     def test_func(self):
-        return self.request.user.is_staff or self.request.user.is_superuser or (super().test_func() and self.get_object().status == Ingredient.StatusChoices.PENDING)
+        return self.request.user.has_perm(self.permission_required) or (super().test_func() and self.get_object().status == Ingredient.StatusChoices.PENDING)
 
 
 class IngredientDeleteView(LoginRequiredMixin, CheckIsModeratorMixin, DeleteView):
+    permission_required = 'catalog.delete_ingredient'
     owner_field = 'submitted_by'
     model = Ingredient
     success_url = reverse_lazy('catalog:ingredient-list')
@@ -56,7 +59,7 @@ class IngredientListView(ListView):
     context_object_name = 'ingredients'
 
     def get_queryset(self):
-        if self.request.user.is_staff or self.request.user.is_superuser:
+        if self.request.user.has_perm('catalog.approve_ingredient'):
             qs = Ingredient.objects.filter(status__in=([Ingredient.StatusChoices.APPROVED, Ingredient.StatusChoices.PENDING]))
 
         elif self.request.user.is_authenticated:
@@ -81,7 +84,7 @@ class IngredientDetailView(DetailView):
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
 
-        if not self.request.user.is_superuser and not self.request.user.is_staff:
+        if not self.request.user.has_perm('catalog.approve_ingredient'):
             messages.error(self.request, 'You are not authorized to review this ingredient.')
             return redirect('catalog:ingredient-details', pk=self.object.pk)
 

@@ -49,10 +49,12 @@
                         <div>{{ object.user.username }}</div>
                     </div>
 
+                    {% if user.pk == object.pk %}
                     <div class="mb-3">
                         <div class="text-secondary small">Email</div>
                         <div>{{ object.user.email }}</div>
                     </div>
+                    {% endif %}
 
                     <div class="mb-3">
                         <div class="text-secondary small">First name</div>
@@ -64,7 +66,7 @@
                         <div>{{ object.last_name|default:"Not provided" }}</div>
                     </div>
 
-                    {% if object.date_of_birth %}
+                    {% if object.date_of_birth and user.pk == object.pk %}
                         <div class="mb-3">
                             <div class="text-secondary small">Date of birth</div>
                             <div>{{ object.date_of_birth|date:"d F Y" }}</div>
@@ -76,18 +78,71 @@
                         <div>{{ object.biography|default:"No biography provided."|linebreaksbr }}</div>
                     </div>
 
-                    <div class="d-flex flex-wrap gap-2">
-                        <a href="{% url 'accounts:edit' object.pk %}"
-                           class="btn btn-primary">
-                            Edit profile
-                        </a>
+                    {% if user.pk == object.pk %}
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="{% url 'accounts:edit' object.pk %}" class="btn btn-brew-green">Edit profile</a>
+                            <a href="{% url 'accounts:ingredient-submissions' object.pk %}" class="btn btn-outline-dark">My submissions</a>
+                            <a href="{% url 'accounts:delete' object.pk %}" class="btn btn-outline-danger">Delete account</a>
+                        </div>
+                    {% endif %}
 
-                        <a href="{% url 'accounts:delete' object.pk %}"
-                           class="btn btn-outline-danger">
-                            Delete account
-                        </a>
+                </div>
+            </div>
+
+            <section class="mt-4">
+                <h2 class="h4 mb-3">Favorite recipes</h2>
+                <div class="row g-4">
+                    {% for recipe in favorite_recipes %}
+                        <div class="col-md-6">{% include 'partials/_recipe_card.html' %}</div>
+                    {% empty %}
+                        <p class="text-secondary">No favorite recipes yet.</p>
+                    {% endfor %}
+                </div>
+            </section>
+            {% if object.display_recipes %}
+                <div class="hb-panel mt-4">
+                    <div class="hb-panel-header">Recipes ({{ recipes_count }})</div>
+                    <div class="list-group list-group-flush">
+                        {% for item in own_recipes %}
+                            <a class="list-group-item list-group-item-action" href="{% url 'recipes:recipe-details' item.pk %}">{{ item.title }}</a>
+                        {% empty %}
+                            <div class="list-group-item text-secondary">Nothing here yet.</div>
+                        {% endfor %}
                     </div>
-
+                </div>
+            {% endif %}
+            {% if object.display_ingredients %}
+                <div class="hb-panel mt-4">
+                    <div class="hb-panel-header">Ingredients ({{ ingredients_count }})</div>
+                    <div class="list-group list-group-flush">
+                        {% for item in own_ingredients %}
+                            <a class="list-group-item list-group-item-action" href="{% url 'catalog:ingredient-details' item.pk %}">{{ item.name }}</a>
+                        {% empty %}
+                            <div class="list-group-item text-secondary">Nothing here yet.</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+            {% if object.display_comments %}
+                <div class="hb-panel mt-4">
+                    <div class="hb-panel-header">Comments ({{ comments_count }})</div>
+                    <div class="list-group list-group-flush">
+                        {% for item in own_comments %}
+                            <a class="list-group-item list-group-item-action" href="{% url 'recipes:recipe-details' item.recipe_id %}">{{ item.recipe.title }}: {{ item.comment|truncatechars:80 }}</a>
+                        {% empty %}
+                            <div class="list-group-item text-secondary">Nothing here yet.</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+            <div class="hb-panel mt-4">
+                <div class="hb-panel-header">Public batches</div>
+                <div class="list-group list-group-flush">
+                    {% for batch in object.user.batches.all %}
+                        {% if batch.is_public %}
+                            <a class="list-group-item list-group-item-action" href="{% url 'batch_logs:batch-details' batch.pk %}">{{ batch.batch_name }} ({{ batch.status }})</a>
+                        {% endif %}
+                    {% endfor %}
                 </div>
             </div>
         </div>

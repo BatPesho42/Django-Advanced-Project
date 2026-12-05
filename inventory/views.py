@@ -40,7 +40,7 @@ class InventoryItemUpdateView(LoginRequiredMixin, CheckIsOwnerMixin, UpdateView)
     form_class = InventoryItemUpdateForm
 
     def form_valid(self, form):
-        self.object.quantity += form.cleaned_data['new_quantity'] or 0
+        self.object.quantity += form.cleaned_data['quantity_change'] or 0
         return super().form_valid(form)
 
     def get_success_url(self):

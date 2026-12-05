@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}New batch | HomeBrew{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <a href="{% url 'batch_logs:batch-list' %}" class="back-link">&larr; Back</a>
+            <h1 class="h2 mt-3 mb-4">Start a new batch</h1>
+                    {% if shortages %}
+                        <div class="alert alert-warning" role="alert">
+                            <strong>Not enough stock:</strong>
+                            <ul class="mb-2">
+                                {% for s in shortages %}
+                                    <li>{{ s.ingredient }}: short by {{ s.shortage|floatformat:"-2" }} {{ s.unit }} (needed {{ s.requested|floatformat:"-2" }}, available {{ s.available|floatformat:"-2" }})</li>
+                                {% endfor %}
+                            </ul>
+                            Adjust the amounts, or use the confirm button at the bottom of the form to create the batch anyway.
+                        </div>
+                    {% endif %}
+            <form method="post" enctype="multipart/form-data" class="hb-form hb-panel shadow-sm" novalidate>
+                {% csrf_token %}
+                <div class="hb-panel-body p-4 p-md-5">
+                    {% if view.recipe %}<div class="alert alert-light border">Based on <strong>{{ view.recipe.title }}</strong>.</div>{% endif %}
+                    {% include 'partials/_form_fields.html' %}
+                    <hr class="my-4">
+                    <h2 class="h4">Ingredients used</h2>
+                    <p class="text-secondary small">Empty rows are ignored. Quantities are taken from your inventory.</p>
+                    {{ formset.management_form }}
+                    {{ formset.non_form_errors }}
+                    {% for f in formset %}
+                        <div class="ingredient-row">
+                            {% for hidden in f.hidden_fields %}{{ hidden }}{% endfor %}
+                            {{ f.non_field_errors }}
+                            <div class="row g-2">
+                                {% include 'partials/_row_field.html' with field=f.ingredient col='col-md-6' %}
+                                {% include 'partials/_row_field.html' with field=f.quantity col='col-6 col-md-3' %}
+                                {% include 'partials/_row_field.html' with field=f.unit col='col-6 col-md-3' %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                    <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mt-4">
+                        <a href="{% url 'batch_logs:batch-list' %}" class="btn btn-outline-secondary">Cancel</a>
+                        {% if confirm_shortages %}
+                            <button type="submit" name="confirm_shortages" value="1" class="btn btn-warning px-4">Confirm and create anyway</button>
+                        {% else %}
+                            <button type="submit" class="btn btn-brew-green px-4">Create batch</button>
+                        {% endif %}
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

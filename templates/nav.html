@@ -26,6 +26,13 @@
                         <a class="nav-link {% if request.resolver_match.app_name == 'catalog' %}active{% endif %}"
                            href="{% url 'catalog:ingredient-list' %}">Ingredients</a>
                     </li>
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.app_name == 'inventory' %}active{% endif %}" href="{% url 'inventory:inventory-list' %}">Inventory</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.app_name == 'batch_logs' %}active{% endif %}" href="{% url 'batch_logs:batch-list' %}">Batches</a>
+                        </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button"
                            data-bs-toggle="dropdown" aria-expanded="false">Create</a>
@@ -34,6 +41,7 @@
                             <li><a class="dropdown-item" href="{% url 'catalog:ingredient-create' %}">New ingredient</a></li>
                         </ul>
                     </li>
+                    {% endif %}
                 </ul>
 
                 <div class="navbar-actions d-lg-flex align-items-lg-center gap-lg-3">

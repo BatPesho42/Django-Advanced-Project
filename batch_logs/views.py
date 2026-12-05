@@ -19,7 +19,7 @@ class BatchListView(LoginRequiredMixin, ListView):
     template_name = 'batch-logs/batch-list.html'
     context_object_name = 'batches'
     ordering = ['-created_at', 'batch_name']
-    paginate_by = 5
+    paginate_by = 6
 
     def get_queryset(self):
         return super().get_queryset().filter(owner=self.request.user)

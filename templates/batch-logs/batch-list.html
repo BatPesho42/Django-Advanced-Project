@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}My batches | HomeBrew{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+            <p class="page-label mb-2">Brewing journal</p>
+            <h1 class="display-5 fw-bold mb-0">My batches</h1>
+        </div>
+        <a href="{% url 'batch_logs:batch-create' %}" class="btn btn-brew-green">+ New batch</a>
+    </div>
+    <div class="row g-4">
+        {% for batch in batches %}
+            <div class="col-md-6 col-lg-4">
+                <article class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <span class="recipe-tag">{{ batch.status }}</span>
+                        {% if batch.is_public %}<span class="badge text-bg-success">Public</span>{% endif %}
+                        <h2 class="h5 fw-bold mt-3">
+                            <a href="{% url 'batch_logs:batch-details' batch.pk %}" class="stretched-link text-reset text-decoration-none">{{ batch.batch_name }}</a>
+                        </h2>
+                        <p class="text-secondary small mb-0">Started: {{ batch.started_on|date:"d M Y"|default:"not yet" }}</p>
+                    </div>
+                </article>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center py-5 text-secondary">No batches yet. Start your first one.</div>
+        {% endfor %}
+    </div>
+    {% include 'partials/_pagination.html' %}
+</div>
+{% endblock %}

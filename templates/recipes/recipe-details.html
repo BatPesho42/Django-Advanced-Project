@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load rating_tags %}
 
 {% block title %}{{ recipe.title }} | HomeBrew{% endblock %}
 
@@ -16,15 +17,26 @@
             <p class="text-secondary mb-0">
                 Added {{ recipe.created_at|date:"d M Y" }}
                 {% if recipe.average_rating %}
-                    &middot; <span class="rating">★ {{ recipe.average_rating|floatformat:1 }}/5</span>
+                    &middot; <span class="rating" title="{{ recipe.average_rating|floatformat:1 }} out of 5">{{ recipe.average_rating|stars }}</span>
                 {% endif %}
                 &middot; {{ recipe.comments.all|length }} comment{{ recipe.comments.all|length|pluralize }}
             </p>
         </div>
 
-        <div class="d-flex gap-2">
-            <a href="{% url 'recipes:recipe-edit' recipe.pk %}" class="btn btn-outline-dark">Edit</a>
-            <a href="{% url 'recipes:recipe-delete' recipe.pk %}" class="btn btn-outline-danger">Delete</a>
+        <div class="d-flex flex-wrap gap-2">
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'recipes:toggle-favorite-recipe' recipe.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger">{% if is_favorite %}♥ Remove favorite{% else %}♡ Add to favorites{% endif %}</button>
+                </form>
+                <a href="{% url 'batch_logs:batch-create-from-recipe' recipe.pk %}" class="btn btn-brew-green">Brew this recipe</a>
+            {% endif %}
+            {% if user == recipe.recipe_author or perms.recipes.change_recipe %}
+                <a href="{% url 'recipes:recipe-edit' recipe.pk %}" class="btn btn-outline-dark">Edit</a>
+            {% endif %}
+            {% if user == recipe.recipe_author or perms.recipes.delete_recipe %}
+                <a href="{% url 'recipes:recipe-delete' recipe.pk %}" class="btn btn-outline-danger">Delete</a>
+            {% endif %}
         </div>
     </div>
 
@@ -82,7 +94,7 @@
                     {% else %}
                         <p class="text-secondary mb-0">
                             No ingredients listed yet.
-                            <a href="{% url 'recipes:recipe-edit' recipe.pk %}">Add some</a>.
+                            {% if user == recipe.recipe_author %}<a href="{% url 'recipes:recipe-edit' recipe.pk %}">Add some</a>.{% endif %}
                         </p>
                     {% endif %}
                 </div>
@@ -143,15 +155,18 @@
                         <div class="d-flex justify-content-between align-items-start gap-2">
                             <div>
                                 <strong>{{ comment.author }}</strong>
-                                <span class="rating ms-2">★ {{ comment.rating }}/5</span>
+                                <span class="rating ms-2">{{ comment.rating|stars }}</span>
                                 <div class="small text-secondary">
                                     {{ comment.created_at|timesince }} ago
                                 </div>
                             </div>
                             <div class="d-flex gap-2 small">
-                                <a href="{% url 'recipes:recipe-comment-edit' recipe.pk comment.pk %}">Edit</a>
-                                <a href="{% url 'recipes:recipe-comment-delete' recipe.pk comment.pk %}"
-                                   class="text-danger">Delete</a>
+                                {% if user == comment.author %}
+                                    <a href="{% url 'recipes:recipe-comment-edit' recipe.pk comment.pk %}">Edit</a>
+                                {% endif %}
+                                {% if user == comment.author or user == recipe.recipe_author or perms.common.delete_recipecomment %}
+                                    <a href="{% url 'recipes:recipe-comment-delete' recipe.pk comment.pk %}" class="text-danger">Delete</a>
+                                {% endif %}
                             </div>
                         </div>
 
@@ -171,6 +186,7 @@
             </div>
 
             <div class="col-lg-5">
+                {% if user.is_authenticated %}
                 <form method="post" enctype="multipart/form-data"
                       action="{% url 'recipes:recipe-details' recipe.pk %}"
                       class="hb-form hb-panel">
@@ -181,6 +197,9 @@
                         <button type="submit" class="btn btn-brew-green w-100">Post comment</button>
                     </div>
                 </form>
+                {% else %}
+                    <div class="hb-panel"><div class="hb-panel-body"><a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Log in</a> to leave a comment.</div></div>
+                {% endif %}
             </div>
         </div>
     </section>

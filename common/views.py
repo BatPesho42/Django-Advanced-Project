@@ -7,7 +7,7 @@ from django.views.generic import TemplateView, UpdateView, DeleteView, ListView
 from catalog.models import Ingredient
 from common.forms import SearchBarForm, CommentForm
 from common.models import RecipeComment
-from mixins import CommentViewMixin, CheckIsOwnerMixin
+from mixins import CommentViewMixin, CheckIsOwnerMixin, CheckIsModeratorMixin
 from recipes.models import Recipe
 
 
@@ -26,7 +26,7 @@ class HomePageView(TemplateView):
 class SearchResultView(ListView):
     template_name = 'common/search.html'
     context_object_name = 'recipes'
-    paginate_by = 5
+    paginate_by = 6
     ordering = ['-created_at']
 
     def get_queryset(self):
@@ -66,7 +66,8 @@ class CommentEditView(LoginRequiredMixin, CheckIsOwnerMixin, CommentViewMixin, U
     pk_url_kwarg = 'comment_pk'
 
 
-class CommentDeleteView(LoginRequiredMixin, CheckIsOwnerMixin, CommentViewMixin, DeleteView):
+class CommentDeleteView(LoginRequiredMixin, CheckIsModeratorMixin, CommentViewMixin, DeleteView):
+    permission_required = 'common.delete_recipecomment'
     owner_field = 'author'
     model = RecipeComment
     template_name = 'common/comment-delete.html'

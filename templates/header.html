@@ -1,12 +1,14 @@
-{% load static %}
-
-<a href="{% url 'common:profile' %}"
-   class="placeholder-profile nav-link {% if request.resolver_match.view_name == 'common:profile' %}active{% endif %}"
-   aria-label="Open placeholder profile and project statistics">
-    <span class="placeholder-avatar" aria-hidden="true">P</span>
-    <span class="placeholder-profile-copy">
-        <span class="placeholder-greeting">Hello,</span>
-        <span class="placeholder-name">Placeholder</span>
-    </span>
-    <span class="placeholder-chevron" aria-hidden="true">⌄</span>
-</a>
+{% if user.is_authenticated %}
+    <div class="d-flex align-items-center gap-3">
+        <a class="nav-link text-white" href="{% url 'accounts:details' user.pk %}">Hello, {{ user.username }}</a>
+        <form method="post" action="{% url 'accounts:logout' %}" class="m-0">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline-light">Log out</button>
+        </form>
+    </div>
+{% else %}
+    <div class="d-flex align-items-center gap-2">
+        <a class="btn btn-sm btn-outline-light" href="{% url 'accounts:login' %}">Log in</a>
+        <a class="btn btn-sm btn-brew" href="{% url 'accounts:register' %}">Register</a>
+    </div>
+{% endif %}

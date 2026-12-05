@@ -1,6 +1,6 @@
 from django.db import transaction
 from rest_framework import serializers
-from rest_framework.exceptions import ValidationError
+from django.core.exceptions import ValidationError
 
 from catalog.models import Ingredient
 from recipes.models import Recipe, RecipeIngredient

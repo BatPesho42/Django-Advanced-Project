@@ -51,8 +51,10 @@ class CheckIsOwnerMixin(UserPassesTestMixin):
         return owner == self.request.user
 
 class CheckIsModeratorMixin(CheckIsOwnerMixin):
+    permission_required = None
+
     def test_func(self):
-        return self.request.user.is_staff or self.request.user.is_superuser or super().test_func()
+        return self.request.user.has_perm(self.permission_required) or self.request.user.is_superuser or super().test_func()
 
 
 class ApprovedIngredientsMixin:

@@ -1,4 +1,5 @@
 {# One recipe card. Expects `recipe`. Shows the rating only when the queryset is annotated with `average_rating`. #}
+{% load rating_tags %}
 <article class="recipe-card card h-100 border-0 shadow-sm">
 
     {% if recipe.photo %}
@@ -14,7 +15,7 @@
             <span class="recipe-tag">{{ recipe.category }}</span>
 
             {% if recipe.average_rating %}
-                <span class="small rating">★ {{ recipe.average_rating|floatformat:1 }}/5</span>
+                <span class="small rating" title="{{ recipe.average_rating|floatformat:1 }} out of 5">{{ recipe.average_rating|stars }}</span>
             {% endif %}
         </div>
 

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete batch | HomeBrew{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="hb-panel shadow-sm">
+                <div class="hb-panel-body p-4 p-md-5">
+                    <p class="page-label mb-2">This action cannot be undone</p>
+                    <h1 class="h2 mb-3">Delete “{{ object.batch_name }}”?</h1>
+                    <p class="text-secondary">Its log entries and final notes will be deleted too.</p>
+                    <div class="hb-form">
+                        {% include 'partials/_form_fields.html' %}
+                    </div>
+                    <form method="post" class="d-flex flex-column flex-sm-row justify-content-between gap-2 mt-4">
+                        {% csrf_token %}
+                        <a href="{% url 'batch_logs:batch-details' object.pk %}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-danger px-4">Yes, delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

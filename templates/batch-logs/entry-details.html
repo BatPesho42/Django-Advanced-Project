@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Day {{ object.day }} | HomeBrew{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <a href="{% url 'batch_logs:batch-details' object.batch.pk %}" class="back-link">&larr; {{ object.batch.batch_name }}</a>
+            <h1 class="h2 mt-3 mb-4">Day {{ object.day }} {{ object.title|default:"" }}</h1>
+            <div class="hb-panel"><div class="hb-panel-body">
+                {% if object.photo %}<img src="{{ object.photo.url }}" alt="Log photo" class="img-fluid rounded mb-3">{% endif %}
+                <dl class="row">
+                    <dt class="col-sm-3">Gravity</dt><dd class="col-sm-9">{{ object.gravity|default_if_none:"—" }}</dd>
+                    <dt class="col-sm-3">Brix</dt><dd class="col-sm-9">{{ object.brix|default_if_none:"—" }}</dd>
+                    <dt class="col-sm-3">Temperature</dt><dd class="col-sm-9">{{ object.temperature|default_if_none:"—" }}</dd>
+                    <dt class="col-sm-3">Pressure</dt><dd class="col-sm-9">{{ object.pressure|default_if_none:"—" }}</dd>
+                </dl>
+                {{ object.notes|default:"No notes."|linebreaks }}
+                {% if user == object.batch.owner %}
+                    <a href="{% url 'batch_logs:log-entry-edit' object.batch.pk object.pk %}" class="btn btn-outline-dark">Edit</a>
+                    <a href="{% url 'batch_logs:log-entry-delete' object.batch.pk object.pk %}" class="btn btn-outline-danger">Delete</a>
+                {% endif %}
+            </div></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

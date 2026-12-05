@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit batch | HomeBrew{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <a href="{% url 'batch_logs:batch-details' batch.pk %}" class="back-link">&larr; Back</a>
+            <h1 class="h2 mt-3 mb-4">Edit {{ batch.batch_name }}</h1>
+            <form method="post" enctype="multipart/form-data" class="hb-form hb-panel shadow-sm" novalidate>
+                {% csrf_token %}
+                <div class="hb-panel-body p-4 p-md-5">
+
+                    {% include 'partials/_form_fields.html' %}
+                    <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mt-4">
+                        <a href="{% url 'batch_logs:batch-details' batch.pk %}" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-brew-green px-4">Save changes</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
