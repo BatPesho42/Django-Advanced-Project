@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import permission_required
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db import transaction
 from django.db.models import ProtectedError, Q
 from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
@@ -9,6 +10,7 @@ from django.views.generic import CreateView, UpdateView, DeleteView, ListView, D
 
 from catalog.forms import IngredientForm
 from catalog.models import Ingredient
+from catalog.tasks import send_ingredient_review_email
 from mixins import CheckIsModeratorMixin, CheckIsOwnerMixin
 
 
@@ -94,10 +96,20 @@ class IngredientDetailView(DetailView):
             messages.error(self.request, 'Invalid status.')
             return redirect('catalog:ingredient-details', pk=self.object.pk)
 
+        reviewer_notes = request.POST.get('reviewer_notes', '').strip()
+        self.object.reviewer_notes = reviewer_notes
         self.object.status = new_status
         self.object.reviewed_by = self.request.user
         self.object.reviewed_at = timezone.now()
         self.object.save()
+
+        if self.object.submitted_by:
+            transaction.on_commit(lambda: send_ingredient_review_email.delay(
+            self.object.submitted_by.email,
+            self.object.submitted_by.username,
+            self.object.name,
+            self.object.status,
+            self.object.reviewer_notes))
 
         return redirect('catalog:ingredient-details', pk=self.object.pk)
 

@@ -1,6 +1,7 @@
 from django.contrib.auth import get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.contrib.auth.views import LoginView, LogoutView
+from django.contrib.auth.views import LoginView
+from django.db import transaction
 from django.http import HttpRequest, HttpResponse, HttpResponseForbidden
 from django.shortcuts import render
 from django.urls import reverse_lazy, reverse
@@ -8,6 +9,7 @@ from django.views.generic import CreateView, UpdateView, DetailView, DeleteView,
 
 from accounts.forms import AppUserCreateForm, ProfileEditForm, ProfileDeleteForm
 from accounts.models import Profile
+from accounts.tasks import send_welcome_email
 from catalog.models import Ingredient
 from mixins import CheckIsOwnerMixin
 
@@ -20,6 +22,12 @@ class RegisterAppUserView(CreateView):
     form_class = AppUserCreateForm
     template_name = 'accounts/register-page.html'
     success_url = reverse_lazy('accounts:login')
+
+    def form_valid(self, form):
+        form_valid = super().form_valid(form)
+        transaction.on_commit(lambda: send_welcome_email.delay(self.object.email, self.object.username))
+
+        return form_valid
 
 
 class LoginAppUserView(LoginView):

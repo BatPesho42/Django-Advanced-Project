@@ -82,6 +82,7 @@
                         <div class="d-flex flex-wrap gap-2">
                             <a href="{% url 'accounts:edit' object.pk %}" class="btn btn-brew-green">Edit profile</a>
                             <a href="{% url 'accounts:ingredient-submissions' object.pk %}" class="btn btn-outline-dark">My submissions</a>
+                            <a href="{% url 'accounts:password-change' %}" class="btn btn-outline-dark">Change password</a>
                             <a href="{% url 'accounts:delete' object.pk %}" class="btn btn-outline-danger">Delete account</a>
                         </div>
                     {% endif %}
@@ -89,16 +90,18 @@
                 </div>
             </div>
 
-            <section class="mt-4">
-                <h2 class="h4 mb-3">Favorite recipes</h2>
-                <div class="row g-4">
-                    {% for recipe in favorite_recipes %}
-                        <div class="col-md-6">{% include 'partials/_recipe_card.html' %}</div>
-                    {% empty %}
-                        <p class="text-secondary">No favorite recipes yet.</p>
-                    {% endfor %}
-                </div>
-            </section>
+            {% if user.pk == object.pk or object.display_favorites %}
+                <section class="mt-4">
+                    <h2 class="h4 mb-3">Favorite recipes</h2>
+                    <div class="row g-4">
+                        {% for recipe in favorite_recipes %}
+                            <div class="col-md-6">{% include 'partials/_recipe_card.html' %}</div>
+                        {% empty %}
+                            <p class="text-secondary">No favorite recipes yet.</p>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endif %}
             {% if object.display_recipes %}
                 <div class="hb-panel mt-4">
                     <div class="hb-panel-header">Recipes ({{ recipes_count }})</div>

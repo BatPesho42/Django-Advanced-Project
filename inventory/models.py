@@ -20,3 +20,4 @@ class InventoryItem(TimestampMixin):
     opened_on_date = models.DateField(blank=True, null=True)
     expiration_date = models.DateField(blank=True, null=True)
     notes = models.TextField(blank=True, null=True)
+    expiration_reminder_sent = models.BooleanField(default=False)

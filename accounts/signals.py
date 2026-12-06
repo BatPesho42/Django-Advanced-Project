@@ -13,6 +13,7 @@ def create_profile(sender: UserModel, instance: UserModel, created: bool, **kwar
     if created:
         Profile.objects.create(user=instance)
 
+
 @receiver(post_save, sender=UserModel)
 def create_inventory(sender: UserModel, instance: UserModel, created: bool, **kwargs: dict):
     if created:
