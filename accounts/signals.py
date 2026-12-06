@@ -11,17 +11,25 @@ UserModel = get_user_model()
 @receiver(post_save, sender=UserModel)
 def create_profile(sender: UserModel, instance: UserModel, created: bool, **kwargs: dict):
     if created:
+        if kwargs.get('raw'):
+            return
+
         Profile.objects.create(user=instance)
 
 
 @receiver(post_save, sender=UserModel)
 def create_inventory(sender: UserModel, instance: UserModel, created: bool, **kwargs: dict):
+    if kwargs.get('raw'):
+        return
+
     if created:
         Inventory.objects.create(owner=instance)
-
 
 @receiver(post_save, sender=UserModel)
 def assign_default_group(sender: UserModel, instance: UserModel, created: bool, **kwargs: dict):
     if created:
+        if kwargs.get('raw'):
+            return
+
         regular_user_group = Group.objects.get(name='Regular User')
         instance.groups.add(regular_user_group)

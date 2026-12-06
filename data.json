@@ -1,0 +1,1683 @@
+[
+{
+  "model": "recipes.recipeingredient",
+  "pk": 1,
+  "fields": {
+    "recipe": 1,
+    "ingredient": 1,
+    "role": "Main",
+    "quantity": "3.00",
+    "unit": "kg",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 2,
+  "fields": {
+    "recipe": 1,
+    "ingredient": 2,
+    "role": "Main",
+    "quantity": "1.00",
+    "unit": "kg",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 3,
+  "fields": {
+    "recipe": 1,
+    "ingredient": 11,
+    "role": "Main",
+    "quantity": "18.00",
+    "unit": "l",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 4,
+  "fields": {
+    "recipe": 1,
+    "ingredient": 6,
+    "role": "Agent",
+    "quantity": "10.00",
+    "unit": "g",
+    "stage": "after chilling to around 8-10C",
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 5,
+  "fields": {
+    "recipe": 1,
+    "ingredient": 15,
+    "role": "Main",
+    "quantity": "10.00",
+    "unit": "g",
+    "stage": "Boil - at 50th min",
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 6,
+  "fields": {
+    "recipe": 1,
+    "ingredient": 14,
+    "role": "Main",
+    "quantity": "3.00",
+    "unit": "g",
+    "stage": "Boil - at 10th min",
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 7,
+  "fields": {
+    "recipe": 3,
+    "ingredient": 11,
+    "role": "Main",
+    "quantity": "5.00",
+    "unit": "l",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 8,
+  "fields": {
+    "recipe": 3,
+    "ingredient": 19,
+    "role": "Main",
+    "quantity": "1.00",
+    "unit": "kg",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 9,
+  "fields": {
+    "recipe": 3,
+    "ingredient": 8,
+    "role": "Main",
+    "quantity": "800.00",
+    "unit": "g",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 10,
+  "fields": {
+    "recipe": 3,
+    "ingredient": 18,
+    "role": "Secondary",
+    "quantity": "700.00",
+    "unit": "g",
+    "stage": null,
+    "notes": "4-5 lemons"
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 11,
+  "fields": {
+    "recipe": 3,
+    "ingredient": 19,
+    "role": "Secondary",
+    "quantity": "200.00",
+    "unit": "g",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 12,
+  "fields": {
+    "recipe": 3,
+    "ingredient": 20,
+    "role": "Agent",
+    "quantity": "100.00",
+    "unit": "ml",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 13,
+  "fields": {
+    "recipe": 4,
+    "ingredient": 23,
+    "role": "Main",
+    "quantity": "2.00",
+    "unit": "kg",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 14,
+  "fields": {
+    "recipe": 4,
+    "ingredient": 1,
+    "role": "Main",
+    "quantity": "2.50",
+    "unit": "kg",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 15,
+  "fields": {
+    "recipe": 4,
+    "ingredient": 15,
+    "role": "Main",
+    "quantity": "20.00",
+    "unit": "g",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 16,
+  "fields": {
+    "recipe": 4,
+    "ingredient": 24,
+    "role": "Main",
+    "quantity": "5.00",
+    "unit": "g",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 17,
+  "fields": {
+    "recipe": 4,
+    "ingredient": 11,
+    "role": "Main",
+    "quantity": "16.00",
+    "unit": "l",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 18,
+  "fields": {
+    "recipe": 4,
+    "ingredient": 25,
+    "role": "Agent",
+    "quantity": "8.00",
+    "unit": "g",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 19,
+  "fields": {
+    "recipe": 5,
+    "ingredient": 26,
+    "role": "Main",
+    "quantity": "100.00",
+    "unit": "kg",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 20,
+  "fields": {
+    "recipe": 5,
+    "ingredient": 27,
+    "role": "Main",
+    "quantity": "100.00",
+    "unit": "g",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 21,
+  "fields": {
+    "recipe": 5,
+    "ingredient": 7,
+    "role": "Secondary",
+    "quantity": "200.00",
+    "unit": "g",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 22,
+  "fields": {
+    "recipe": 6,
+    "ingredient": 11,
+    "role": "Main",
+    "quantity": "20.00",
+    "unit": "l",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 23,
+  "fields": {
+    "recipe": 6,
+    "ingredient": 8,
+    "role": "Main",
+    "quantity": "4.00",
+    "unit": "kg",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 24,
+  "fields": {
+    "recipe": 6,
+    "ingredient": 28,
+    "role": "Agent",
+    "quantity": "8.00",
+    "unit": "g",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 25,
+  "fields": {
+    "recipe": 7,
+    "ingredient": 1,
+    "role": "Main",
+    "quantity": "3.00",
+    "unit": "kg",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 26,
+  "fields": {
+    "recipe": 7,
+    "ingredient": 3,
+    "role": "Main",
+    "quantity": "1.00",
+    "unit": "kg",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 27,
+  "fields": {
+    "recipe": 7,
+    "ingredient": 11,
+    "role": "Main",
+    "quantity": "10.00",
+    "unit": "l",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 28,
+  "fields": {
+    "recipe": 7,
+    "ingredient": 21,
+    "role": "Main",
+    "quantity": "20.00",
+    "unit": "g",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 29,
+  "fields": {
+    "recipe": 7,
+    "ingredient": 22,
+    "role": "Main",
+    "quantity": "20.00",
+    "unit": "g",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 30,
+  "fields": {
+    "recipe": 7,
+    "ingredient": 5,
+    "role": "Agent",
+    "quantity": "5.00",
+    "unit": "g",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 31,
+  "fields": {
+    "recipe": 7,
+    "ingredient": 23,
+    "role": "Main",
+    "quantity": "500.00",
+    "unit": "g",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 32,
+  "fields": {
+    "recipe": 8,
+    "ingredient": 26,
+    "role": "Main",
+    "quantity": "1.00",
+    "unit": "g",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 33,
+  "fields": {
+    "recipe": 8,
+    "ingredient": 27,
+    "role": "Main",
+    "quantity": "1.00",
+    "unit": "ml",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 34,
+  "fields": {
+    "recipe": 11,
+    "ingredient": 2,
+    "role": "Main",
+    "quantity": "1.00",
+    "unit": "kg",
+    "stage": "1",
+    "notes": "1"
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 35,
+  "fields": {
+    "recipe": 12,
+    "ingredient": 2,
+    "role": "Main",
+    "quantity": "1.00",
+    "unit": "kg",
+    "stage": "1",
+    "notes": "1"
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 36,
+  "fields": {
+    "recipe": 13,
+    "ingredient": 2,
+    "role": "Main",
+    "quantity": "1.00",
+    "unit": "kg",
+    "stage": "1",
+    "notes": "1"
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 39,
+  "fields": {
+    "recipe": 15,
+    "ingredient": 2,
+    "role": "Main",
+    "quantity": "1.00",
+    "unit": "kg",
+    "stage": "1",
+    "notes": "1"
+  }
+},
+{
+  "model": "recipes.recipeingredient",
+  "pk": 40,
+  "fields": {
+    "recipe": 16,
+    "ingredient": 24,
+    "role": "Main",
+    "quantity": "5.00",
+    "unit": "g",
+    "stage": null,
+    "notes": null
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$6smtM2gVve3yf8RwYb1ZIz$kLmTZhSOQSD8+G8zkx7REVaASC7qG89OxICt9MQBiMw=",
+    "last_login": "2026-12-06T16:26:41.271Z",
+    "is_superuser": true,
+    "username": "admin",
+    "email": "admin@admin.bg",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-30T13:11:31.755Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$ajrQEZH4a4RGvc3sBq3f6W$Wb3NxNZmSkrGcKoAK+5S4j95lq6k5l46EO2Jqmshng0=",
+    "last_login": "2026-12-06T14:21:35.373Z",
+    "is_superuser": false,
+    "username": "test1",
+    "email": "test@test.bg",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-05T19:28:56.609Z",
+    "groups": [
+      [
+        "Regular User"
+      ],
+      [
+        "Moderator"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$apyCvSFWfUGuRt6Pk2rsrY$fBgU1/D8ztefH91pHEF+cBAMrA50sPVcMCE5mC7N2/M=",
+    "last_login": "2026-12-06T14:22:29.222Z",
+    "is_superuser": false,
+    "username": "test2",
+    "email": "test2@test.bg",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-05T19:29:40.207Z",
+    "groups": [
+      [
+        "Regular User"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.profile",
+  "pk": 1,
+  "fields": {
+    "first_name": "admin",
+    "last_name": "adminov",
+    "date_of_birth": "2026-09-16",
+    "profile_picture": "",
+    "biography": "admin",
+    "display_recipes": true,
+    "display_ingredients": true,
+    "display_comments": true,
+    "favorite_recipes": [
+      1,
+      3,
+      5,
+      6,
+      8
+    ]
+  }
+},
+{
+  "model": "accounts.profile",
+  "pk": 3,
+  "fields": {
+    "first_name": null,
+    "last_name": null,
+    "date_of_birth": null,
+    "profile_picture": "",
+    "biography": "",
+    "display_recipes": false,
+    "display_ingredients": true,
+    "display_comments": true,
+    "favorite_recipes": [
+      15
+    ]
+  }
+},
+{
+  "model": "accounts.profile",
+  "pk": 4,
+  "fields": {
+    "first_name": null,
+    "last_name": null,
+    "date_of_birth": null,
+    "profile_picture": "",
+    "biography": null,
+    "display_recipes": true,
+    "display_ingredients": true,
+    "display_comments": true,
+    "favorite_recipes": [
+      16
+    ]
+  }
+},
+{
+  "model": "inventory.inventory",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-05T19:28:56.628Z",
+    "updated_at": "2026-12-05T19:28:56.628Z",
+    "owner": [
+      "test1"
+    ]
+  }
+},
+{
+  "model": "inventory.inventory",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-05T19:29:40.232Z",
+    "updated_at": "2026-12-05T19:29:40.232Z",
+    "owner": [
+      "test2"
+    ]
+  }
+},
+{
+  "model": "inventory.inventory",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-05T21:34:14Z",
+    "updated_at": "2026-12-05T21:34:16Z",
+    "owner": [
+      "admin"
+    ]
+  }
+},
+{
+  "model": "inventory.inventoryitem",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-05T19:34:23.309Z",
+    "updated_at": "2026-12-05T19:40:15.750Z",
+    "inventory": 3,
+    "ingredient": 1,
+    "quantity": "300.00",
+    "unit": "kg",
+    "opened_on_date": null,
+    "expiration_date": null,
+    "notes": "",
+    "expiration_reminder_sent": false
+  }
+},
+{
+  "model": "batch_logs.batch",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-05T19:32:24.899Z",
+    "updated_at": "2026-12-05T19:32:24.899Z",
+    "owner": [
+      "test1"
+    ],
+    "recipe": 1,
+    "batch_name": "test",
+    "status": "Planning",
+    "started_on": "2026-12-03",
+    "finished_on": null,
+    "notes": "",
+    "is_public": true,
+    "recipe_snapshot": {}
+  }
+},
+{
+  "model": "batch_logs.batch",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-05T19:37:10.051Z",
+    "updated_at": "2026-12-06T07:00:49.521Z",
+    "owner": [
+      "admin"
+    ],
+    "recipe": 3,
+    "batch_name": "test 2",
+    "status": "Planning",
+    "started_on": null,
+    "finished_on": null,
+    "notes": "",
+    "is_public": true,
+    "recipe_snapshot": {}
+  }
+},
+{
+  "model": "batch_logs.batch",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-05T19:41:40.527Z",
+    "updated_at": "2026-12-05T19:41:40.527Z",
+    "owner": [
+      "admin"
+    ],
+    "recipe": 6,
+    "batch_name": "test 3",
+    "status": "Planning",
+    "started_on": null,
+    "finished_on": null,
+    "notes": "",
+    "is_public": false,
+    "recipe_snapshot": {}
+  }
+},
+{
+  "model": "batch_logs.batchingredient",
+  "pk": 1,
+  "fields": {
+    "batch": 1,
+    "ingredient": 1,
+    "quantity": "3.00",
+    "unit": "kg"
+  }
+},
+{
+  "model": "batch_logs.batchingredient",
+  "pk": 2,
+  "fields": {
+    "batch": 1,
+    "ingredient": 2,
+    "quantity": "1.00",
+    "unit": "kg"
+  }
+},
+{
+  "model": "batch_logs.batchingredient",
+  "pk": 3,
+  "fields": {
+    "batch": 1,
+    "ingredient": 11,
+    "quantity": "18.00",
+    "unit": "l"
+  }
+},
+{
+  "model": "batch_logs.batchingredient",
+  "pk": 4,
+  "fields": {
+    "batch": 1,
+    "ingredient": 6,
+    "quantity": "10.00",
+    "unit": "g"
+  }
+},
+{
+  "model": "batch_logs.batchingredient",
+  "pk": 5,
+  "fields": {
+    "batch": 1,
+    "ingredient": 15,
+    "quantity": "10.00",
+    "unit": "g"
+  }
+},
+{
+  "model": "batch_logs.batchingredient",
+  "pk": 6,
+  "fields": {
+    "batch": 1,
+    "ingredient": 14,
+    "quantity": "3.00",
+    "unit": "g"
+  }
+},
+{
+  "model": "batch_logs.batchingredient",
+  "pk": 7,
+  "fields": {
+    "batch": 2,
+    "ingredient": 11,
+    "quantity": "5.00",
+    "unit": "l"
+  }
+},
+{
+  "model": "batch_logs.batchingredient",
+  "pk": 8,
+  "fields": {
+    "batch": 2,
+    "ingredient": 19,
+    "quantity": "1.00",
+    "unit": "kg"
+  }
+},
+{
+  "model": "batch_logs.batchingredient",
+  "pk": 9,
+  "fields": {
+    "batch": 2,
+    "ingredient": 8,
+    "quantity": "800.00",
+    "unit": "g"
+  }
+},
+{
+  "model": "batch_logs.batchingredient",
+  "pk": 10,
+  "fields": {
+    "batch": 2,
+    "ingredient": 18,
+    "quantity": "700.00",
+    "unit": "g"
+  }
+},
+{
+  "model": "batch_logs.batchingredient",
+  "pk": 11,
+  "fields": {
+    "batch": 2,
+    "ingredient": 19,
+    "quantity": "200.00",
+    "unit": "g"
+  }
+},
+{
+  "model": "batch_logs.batchingredient",
+  "pk": 12,
+  "fields": {
+    "batch": 2,
+    "ingredient": 20,
+    "quantity": "100.00",
+    "unit": "ml"
+  }
+},
+{
+  "model": "batch_logs.batchingredient",
+  "pk": 13,
+  "fields": {
+    "batch": 3,
+    "ingredient": 11,
+    "quantity": "20.00",
+    "unit": "l"
+  }
+},
+{
+  "model": "batch_logs.batchingredient",
+  "pk": 14,
+  "fields": {
+    "batch": 3,
+    "ingredient": 8,
+    "quantity": "4.00",
+    "unit": "kg"
+  }
+},
+{
+  "model": "batch_logs.batchingredient",
+  "pk": 15,
+  "fields": {
+    "batch": 3,
+    "ingredient": 28,
+    "quantity": "8.00",
+    "unit": "g"
+  }
+},
+{
+  "model": "batch_logs.logentry",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-05T19:32:46.661Z",
+    "updated_at": "2026-12-05T19:32:46.661Z",
+    "batch": 1,
+    "day": 2,
+    "title": "test",
+    "notes": "test",
+    "gravity": "1.090",
+    "brix": null,
+    "temperature": null,
+    "pressure": null,
+    "photo": ""
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-10-23T18:39:04.991Z",
+    "updated_at": "2026-10-23T18:39:04.991Z",
+    "name": "Pilsner Malt",
+    "categories": [
+      "Base"
+    ],
+    "description": "Base malt for lager or ale beer",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-10-23T18:40:06.462Z",
+    "updated_at": "2026-10-23T18:40:06.462Z",
+    "name": "Carapils Malt",
+    "categories": [
+      "Base"
+    ],
+    "description": "Special malt with higher dextrin content for mouthfeel",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-10-23T18:41:50.320Z",
+    "updated_at": "2026-10-23T18:41:50.320Z",
+    "name": "Vienna malt",
+    "categories": [
+      "Base"
+    ],
+    "description": "Base malt with light toasting. Gives flavours of toasted bread, biscuit and light caramel",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-10-23T18:43:51.428Z",
+    "updated_at": "2026-10-23T18:43:51.428Z",
+    "name": "Sugar",
+    "categories": [
+      "Flavouring",
+      "Fermentable"
+    ],
+    "description": "Plain sugar. Can be used both for sweetening already fermented beverages and increase potential alcohol yeilds.",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-10-23T18:45:28.045Z",
+    "updated_at": "2026-10-23T18:45:28.045Z",
+    "name": "US-05 SafAle yeast",
+    "categories": [
+      "Fermentation Agent"
+    ],
+    "description": "Good all-around ale yeast. Produces clean and crisp beers.",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-10-23T18:46:28.687Z",
+    "updated_at": "2026-10-23T18:46:28.688Z",
+    "name": "S-23 SafLager",
+    "categories": [
+      "Fermentation Agent"
+    ],
+    "description": "Lager yeast for classic pilsner beers.",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-10-23T18:47:32.326Z",
+    "updated_at": "2026-10-23T18:47:32.326Z",
+    "name": "Bentonite",
+    "categories": [
+      "Clarifying Agent"
+    ],
+    "description": "Used for clarifying wine and mead.",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 8,
+  "fields": {
+    "created_at": "2026-10-23T18:50:48.161Z",
+    "updated_at": "2026-10-23T18:50:48.161Z",
+    "name": "Honey",
+    "categories": [
+      "Base",
+      "Flavouring",
+      "Fermentable"
+    ],
+    "description": "Honey is around 80% glucose and fructose. It can serve as base for mead, ginger beer etc. Honey can also be used to enhance the flavour of any beverage or be added as an extra source of saccharides during secondary fermentation.",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 9,
+  "fields": {
+    "created_at": "2026-10-23T18:53:00.773Z",
+    "updated_at": "2026-10-23T18:53:00.773Z",
+    "name": "DAP",
+    "categories": [
+      "Additive"
+    ],
+    "description": "Diammonium Phosphate is used as a source of inorganic nitrogen for yeast activity.",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 10,
+  "fields": {
+    "created_at": "2026-10-23T18:54:27.038Z",
+    "updated_at": "2026-10-23T18:54:27.038Z",
+    "name": "SCOBY",
+    "categories": [
+      "Fermentation Agent"
+    ],
+    "description": "SCOBY is a simbiotic colony of yeast, lactic bacteria and acetobacter used for the production of kombutcha",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 11,
+  "fields": {
+    "created_at": "2026-10-23T18:54:52.860Z",
+    "updated_at": "2026-10-23T18:54:52.860Z",
+    "name": "Water",
+    "categories": [
+      "Base"
+    ],
+    "description": "H2O",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 12,
+  "fields": {
+    "created_at": "2026-10-23T18:58:20.136Z",
+    "updated_at": "2026-10-23T18:58:20.136Z",
+    "name": "Citric acid",
+    "categories": [
+      "Flavouring",
+      "Additive"
+    ],
+    "description": "Can be used to impart a fresh, acidic taste to drinks. Can be used to reduce pH.",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 13,
+  "fields": {
+    "created_at": "2026-10-23T18:59:09.809Z",
+    "updated_at": "2026-10-23T18:59:09.809Z",
+    "name": "Apples",
+    "categories": [
+      "Base",
+      "Flavouring"
+    ],
+    "description": "Base ingredient for ciders.",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 14,
+  "fields": {
+    "created_at": "2026-10-23T19:02:58.514Z",
+    "updated_at": "2026-10-23T19:02:58.514Z",
+    "name": "Saaz hops",
+    "categories": [
+      "Base"
+    ],
+    "description": "Classic Czech aromatic hops; also knows as Zatec hops",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 15,
+  "fields": {
+    "created_at": "2026-10-23T19:03:46.923Z",
+    "updated_at": "2026-10-23T19:03:46.923Z",
+    "name": "Magnum hops",
+    "categories": [
+      "Base"
+    ],
+    "description": "Good all-around bittering hops",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 18,
+  "fields": {
+    "created_at": "2026-10-24T06:31:31.620Z",
+    "updated_at": "2026-10-24T06:31:31.620Z",
+    "name": "Lemon",
+    "categories": [
+      "Base",
+      "Flavouring"
+    ],
+    "description": "",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 19,
+  "fields": {
+    "created_at": "2026-10-24T06:32:34.537Z",
+    "updated_at": "2026-10-24T06:32:34.537Z",
+    "name": "Ginger",
+    "categories": [
+      "Base",
+      "Flavouring"
+    ],
+    "description": "Spicy and good for you",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 20,
+  "fields": {
+    "created_at": "2026-10-24T06:36:46.082Z",
+    "updated_at": "2026-10-24T06:36:46.082Z",
+    "name": "Ginger bug",
+    "categories": [
+      "Fermentation Agent"
+    ],
+    "description": "Contains both naturally occurring yeast and lactic bacteria. Made at home by steeping ginger in water and adding fermentable sugar.",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 21,
+  "fields": {
+    "created_at": "2026-10-24T06:39:48.176Z",
+    "updated_at": "2026-10-24T06:39:48.176Z",
+    "name": "Citra Hops",
+    "categories": [
+      "Base"
+    ],
+    "description": "Aromatic hops for american pale ale, NEIPA with a strong citrusy aromas",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 22,
+  "fields": {
+    "created_at": "2026-10-24T06:40:38.654Z",
+    "updated_at": "2026-10-24T06:40:38.654Z",
+    "name": "Cascade Hops",
+    "categories": [
+      "Base"
+    ],
+    "description": "Aromatic hops used in american pale ales, NEIPA and west coast IPA",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 23,
+  "fields": {
+    "created_at": "2026-10-24T06:42:19.932Z",
+    "updated_at": "2026-10-24T06:42:19.932Z",
+    "name": "Wheat Malt",
+    "categories": [
+      "Base"
+    ],
+    "description": "Made from malted wheat. High in protein. Used for wheat ales and IPAs",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 24,
+  "fields": {
+    "created_at": "2026-10-24T06:42:37.405Z",
+    "updated_at": "2026-10-24T06:42:37.405Z",
+    "name": "Hallertauer hops",
+    "categories": [
+      "Base"
+    ],
+    "description": "Bavarian aromatic hops",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 25,
+  "fields": {
+    "created_at": "2026-10-24T06:46:26.396Z",
+    "updated_at": "2026-10-24T06:46:26.396Z",
+    "name": "WB-06 SafAle",
+    "categories": [
+      "Fermentable"
+    ],
+    "description": "Yeast for wheat ales - bavarian weisse",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 26,
+  "fields": {
+    "created_at": "2026-10-24T06:50:43.850Z",
+    "updated_at": "2026-10-24T06:50:43.850Z",
+    "name": "placeholder ing 1",
+    "categories": [
+      "Base"
+    ],
+    "description": "",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 27,
+  "fields": {
+    "created_at": "2026-10-24T06:51:03.621Z",
+    "updated_at": "2026-10-24T06:51:03.621Z",
+    "name": "placeholder ing 2",
+    "categories": [
+      "Flavouring",
+      "Fermentable"
+    ],
+    "description": "placeholder",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "catalog.ingredient",
+  "pk": 28,
+  "fields": {
+    "created_at": "2026-10-24T06:54:28.231Z",
+    "updated_at": "2026-10-24T06:55:54.389Z",
+    "name": "Packaged Wine Yeast",
+    "categories": [
+      "Fermentation Agent"
+    ],
+    "description": "Catch-all for any type of store bought dried yeast",
+    "submitted_by": [
+      "admin"
+    ],
+    "status": "Approved",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "reviewer_notes": null
+  }
+},
+{
+  "model": "common.recipecomment",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-05T20:06:26.693Z",
+    "updated_at": "2026-12-05T20:06:35.073Z",
+    "recipe": 16,
+    "author": [
+      "admin"
+    ],
+    "comment": "asfdfsg",
+    "rating": 3,
+    "photo": ""
+  }
+},
+{
+  "model": "recipes.recipe",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-10-23T19:15:43.692Z",
+    "updated_at": "2026-12-06T16:28:45.860Z",
+    "title": "Pilsner",
+    "category": "Beer",
+    "style": "Lager",
+    "description": "Classic lager beer. Mash at 63 for 40min, then at 72 for 20, mashout at 78. Boil for 60mins, add magnum hops at 50eth min; saaz at 10th min. Rack and ferment for 3 days in open fermenter; 7days in closed fermenter. Age in bottle for atleast 20 days for best result",
+    "photo": "media/recipes/Pilsner_urquell_mug_mcuh6m",
+    "primary_fermentation_days": 3,
+    "secondary_fermentation_days": 7,
+    "aging_days": 18,
+    "target_abv": "4.5",
+    "recipe_author": [
+      "admin"
+    ]
+  }
+},
+{
+  "model": "recipes.recipe",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-10-24T06:37:37.998Z",
+    "updated_at": "2026-10-24T06:38:13.491Z",
+    "title": "Ginger Beer",
+    "category": "Other",
+    "style": "Ginger Beer",
+    "description": "Prepare with homemade starter for best result: in a small jar grate a pinch of ginger and dissolve one teaspoon of sugar in water. Keep adding the same amount a stirring once per day for a week or until a fermenting occurs.\r\n\r\nDice the ginger and boil in water for 20mins; after that let it steep for another 60. Strain and dissolve the sugar or honey while the liquid is still hot. Dilute with water to 20 degrees C in the fermentation vessel. Add extra grated ginger, lemon zest and juice to the liquid as well as the jar of starter culture. Ferment in an open vessel for 3 days, rack and continue fermentation in closed bottles for 4days and leave in a cold space for 3-4 days for the carbonation to settle.",
+    "photo": "recipes/Homemade-Ginger-Beer-Recipe-brightmomentco-3-copy.jpg",
+    "primary_fermentation_days": 3,
+    "secondary_fermentation_days": 4,
+    "aging_days": 4,
+    "target_abv": "4.0",
+    "recipe_author": [
+      "admin"
+    ]
+  }
+},
+{
+  "model": "recipes.recipe",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-10-24T06:43:48.379Z",
+    "updated_at": "2026-10-24T06:46:53.540Z",
+    "title": "Bavarian Weisse",
+    "category": "Beer",
+    "style": "Ale",
+    "description": "",
+    "photo": "",
+    "primary_fermentation_days": 3,
+    "secondary_fermentation_days": 6,
+    "aging_days": null,
+    "target_abv": "4.5",
+    "recipe_author": [
+      "admin"
+    ]
+  }
+},
+{
+  "model": "recipes.recipe",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-10-24T06:52:25.347Z",
+    "updated_at": "2026-10-24T06:52:25.347Z",
+    "title": "placeholder wine",
+    "category": "Wine",
+    "style": "Red",
+    "description": "",
+    "photo": "",
+    "primary_fermentation_days": 10,
+    "secondary_fermentation_days": 15,
+    "aging_days": 180,
+    "target_abv": "5.0",
+    "recipe_author": [
+      "admin"
+    ]
+  }
+},
+{
+  "model": "recipes.recipe",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-10-24T06:57:19.790Z",
+    "updated_at": "2026-10-24T06:58:19.572Z",
+    "title": "Mead",
+    "category": "Other",
+    "style": "Mead",
+    "description": "",
+    "photo": "recipes/rsw_1280.webp",
+    "primary_fermentation_days": 12,
+    "secondary_fermentation_days": null,
+    "aging_days": null,
+    "target_abv": "4.5",
+    "recipe_author": [
+      "admin"
+    ]
+  }
+},
+{
+  "model": "recipes.recipe",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-10-24T07:00:36.476Z",
+    "updated_at": "2026-10-24T07:01:01.986Z",
+    "title": "placeholder beer",
+    "category": "Beer",
+    "style": "Ale",
+    "description": "",
+    "photo": "",
+    "primary_fermentation_days": 3,
+    "secondary_fermentation_days": 6,
+    "aging_days": 3,
+    "target_abv": "5.0",
+    "recipe_author": [
+      "admin"
+    ]
+  }
+},
+{
+  "model": "recipes.recipe",
+  "pk": 8,
+  "fields": {
+    "created_at": "2026-10-24T07:01:41.283Z",
+    "updated_at": "2026-10-24T07:01:41.283Z",
+    "title": "placeholder other",
+    "category": "Other",
+    "style": "Other",
+    "description": "",
+    "photo": "",
+    "primary_fermentation_days": 0,
+    "secondary_fermentation_days": null,
+    "aging_days": null,
+    "target_abv": "0.0",
+    "recipe_author": [
+      "admin"
+    ]
+  }
+},
+{
+  "model": "recipes.recipe",
+  "pk": 9,
+  "fields": {
+    "created_at": "2026-10-24T07:02:42.669Z",
+    "updated_at": "2026-10-24T07:02:42.669Z",
+    "title": "placeholder wine 2",
+    "category": "Wine",
+    "style": "Sparkling",
+    "description": "wine",
+    "photo": "",
+    "primary_fermentation_days": 10,
+    "secondary_fermentation_days": 20,
+    "aging_days": 30,
+    "target_abv": "5.0",
+    "recipe_author": [
+      "admin"
+    ]
+  }
+},
+{
+  "model": "recipes.recipe",
+  "pk": 11,
+  "fields": {
+    "created_at": "2026-11-30T11:43:58.142Z",
+    "updated_at": "2026-11-30T11:43:58.142Z",
+    "title": "sdfgsdfg",
+    "category": "Beer",
+    "style": "Lager",
+    "description": "asgdfs",
+    "photo": "",
+    "primary_fermentation_days": 2,
+    "secondary_fermentation_days": 2,
+    "aging_days": 2,
+    "target_abv": "2.0",
+    "recipe_author": [
+      "admin"
+    ]
+  }
+},
+{
+  "model": "recipes.recipe",
+  "pk": 12,
+  "fields": {
+    "created_at": "2026-12-05T09:47:45.112Z",
+    "updated_at": "2026-12-05T09:47:45.112Z",
+    "title": "api test beer",
+    "category": "Beer",
+    "style": "Lager",
+    "description": "asgdfs",
+    "photo": "",
+    "primary_fermentation_days": 2,
+    "secondary_fermentation_days": 2,
+    "aging_days": 2,
+    "target_abv": "2.0",
+    "recipe_author": [
+      "admin"
+    ]
+  }
+},
+{
+  "model": "recipes.recipe",
+  "pk": 13,
+  "fields": {
+    "created_at": "2026-12-05T09:48:09.862Z",
+    "updated_at": "2026-12-05T09:48:09.862Z",
+    "title": "api test beer 2",
+    "category": "Beer",
+    "style": "Lager",
+    "description": "asgdfs",
+    "photo": "",
+    "primary_fermentation_days": 2,
+    "secondary_fermentation_days": null,
+    "aging_days": null,
+    "target_abv": "2.0",
+    "recipe_author": [
+      "admin"
+    ]
+  }
+},
+{
+  "model": "recipes.recipe",
+  "pk": 15,
+  "fields": {
+    "created_at": "2026-12-05T10:11:12.690Z",
+    "updated_at": "2026-12-05T10:13:39.093Z",
+    "title": "api test beer",
+    "category": "Beer",
+    "style": "Ale",
+    "description": "test",
+    "photo": "",
+    "primary_fermentation_days": 2,
+    "secondary_fermentation_days": 2,
+    "aging_days": 2,
+    "target_abv": "2.0",
+    "recipe_author": [
+      "admin"
+    ]
+  }
+},
+{
+  "model": "recipes.recipe",
+  "pk": 16,
+  "fields": {
+    "created_at": "2026-12-05T11:25:52.730Z",
+    "updated_at": "2026-12-05T11:25:52.730Z",
+    "title": "string",
+    "category": "Beer",
+    "style": "Lager",
+    "description": "string",
+    "photo": "",
+    "primary_fermentation_days": 1,
+    "secondary_fermentation_days": 2,
+    "aging_days": 3,
+    "target_abv": "2.0",
+    "recipe_author": [
+      "admin"
+    ]
+  }
+}
+]
