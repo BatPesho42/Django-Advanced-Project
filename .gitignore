@@ -23,6 +23,7 @@ staticfiles/
 celerybeat-schedule
 celerybeat-schedule.*
 celerybeat.pid
+celerybeat-schedule-*
 
 # IDE
 .idea/
