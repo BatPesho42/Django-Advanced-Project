@@ -21,7 +21,7 @@ urlpatterns = [
             path('delete/', LogEntryDeleteView.as_view(), name='log-entry-delete'),
         ])),
         path('fn-create/', FinalNotesCreateView.as_view(), name='final-notes-create'),
-        path('<int:fn_pk>/', include([
+        path('fn/<int:fn_pk>/', include([
             path('', FinalNotesDetailView.as_view(), name='final-notes-details'),
             path('edit/', FinalNotesEditView.as_view(), name='final-notes-edit'),
             path('delete/', FinalNotesDeleteView.as_view(), name='final-notes-delete'),
