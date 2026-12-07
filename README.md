@@ -28,6 +28,7 @@ HomeBrew is a web application designed for homebrewers. It provides tools to cre
 - Edit and delete recipes subject to ownership permissions.
 - Comment on recipes and submit ratings.
 - Upload recipe and comment images.
+- Add recipes to favorites and show them on the profile (other users see them only if the profile shows recipes).
 
 ### Ingredient catalogue
 - Browse the ingredient catalogue.
@@ -94,6 +95,34 @@ The project is organized into seven Django applications:
 | `batch_logs` | Brewing batches, log entries, and final notes |
 | `api` | REST API endpoints and authentication |
 | `common` | Shared functionality and general pages |
+
+---
+
+## Groups and permissions
+
+Groups are created by a data migration (`accounts/migrations/0004_create_default_groups.py`). New users are added to **Regular User** on registration.
+
+| Group | Permissions |
+|---|---|
+| Regular User | Create recipes, submit ingredients for review, post comments. Edit and delete their own content. |
+| Moderator | Everything above, plus approve, edit and delete ingredients, edit and delete any recipe, and delete any comment. |
+
+Additional rules:
+- Recipe authors can delete comments on their own recipes.
+- Ingredient authors can edit their ingredient while it is still pending.
+- Anonymous visitors can browse recipes and ingredients but cannot create or change anything.
+
+## Test accounts
+
+All sample accounts use the password `HomeBrew123!`.
+
+| Username | Role | Notes |
+|---|---|---|
+| `brewmaster` | Moderator | Can approve, edit and delete ingredients, edit and delete any recipe, and delete any comment |
+| `anna_brews` | Regular User | Owns recipes, comments and a private batch |
+| `ivan_ale` | Regular User | Has a pending ingredient submission (Coriander Seed) |
+
+These accounts exist only for evaluation.
 
 ---
 
@@ -257,6 +286,10 @@ The production setup uses:
 - WhiteNoise for static file serving.
 - Cloudinary for media storage.
 - Redis and Celery for background tasks.
+
+### Email
+
+Emails (welcome, ingredient review and expiration warnings, password reset) are sent through Mailjet. The sender address is on a domain without SPF/DKIM records, so messages may arrive in the **spam folder** or be rejected by some providers (Gmail in particular). Please check spam if an email does not arrive.
 
 ---
 
